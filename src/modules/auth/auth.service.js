@@ -10,6 +10,7 @@ import {
 import { generateTokens, verifyToken } from "../../core/utils/token.utils.js";
 
 class AuthService {
+
   async signUp(data) {
     return await prismaConnection.transaction(async (prisma) => {
       const { userService, accountService, profileService } =
@@ -111,14 +112,16 @@ class AuthService {
     });
   }
 
-  async refreshTokens(userId, refreshToken) {
+  async refreshTokens(refreshToken) {
     const decodedToken = verifyToken(refreshToken, TOKEN_TYPE.REFRESH);
 
-    if (!decodedToken || decodedToken.id !== userId) {
+    if (!decodedToken || !decodedToken.id) {
       throw ApiError.unauthorized(
         "Invalid refresh token. Please sign in again.",
       );
     }
+
+    const userId = decodedToken.id;
 
     return await prismaConnection.transaction(async (prisma) => {
       const { userService, accountService } = createServices(prisma);

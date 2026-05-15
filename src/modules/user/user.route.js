@@ -14,8 +14,6 @@ const router = createRouter();
 
 router.use(verifyAuthenticationJWT);
 
-router.get("/me", userController.getMe);
-
 router.get("/", userController.getAllUsers);
 
 router.get(

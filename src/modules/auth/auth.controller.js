@@ -39,10 +39,9 @@ class AuthController {
   });
 
   refreshToken = asyncHandler(async (req, res) => {
-    const userId = req.user.id;
     const refreshToken = req.cookies.refreshToken;
 
-    const tokens = await this.#authService.refreshTokens(userId, refreshToken);
+    const tokens = await this.#authService.refreshTokens(refreshToken);
 
     setAuthCookies(res, tokens.accessToken, tokens.refreshToken);
 
