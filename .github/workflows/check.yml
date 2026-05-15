@@ -3,15 +3,11 @@ name: PR Check
 on:
   pull_request:
     branches:
-      - dev
-      - test
-      - prod
+      - '**'
 
   push:
     branches:
-      - dev
-      - test
-      - prod
+      - '**'
 
 jobs:
   lint-and-build:
