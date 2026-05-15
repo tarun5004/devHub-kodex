@@ -21,7 +21,6 @@ export function SignUpForm({ setIsOpen, onSuccess }) {
       fullName: "",
       email: "",
       password: "",
-      confirmPassword: "",
     },
   });
 
@@ -91,25 +90,6 @@ export function SignUpForm({ setIsOpen, onSuccess }) {
               <FieldLabel htmlFor="password">Password</FieldLabel>
               <Input
                 id="password"
-                type="password"
-                placeholder="••••••••"
-                {...field}
-              />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
-
-        <Controller
-          control={signUpForm.control}
-          name="confirmPassword"
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="confirmPassword">
-                Confirm Password
-              </FieldLabel>
-              <Input
-                id="confirmPassword"
                 type="password"
                 placeholder="••••••••"
                 {...field}
