@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id String @id @db.Uuid
+
+  email String @unique
+
+  profile  Profile?
+  account  Account?
+  projects Project[]
+  blogs    Blog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+}
+
+model Profile {
+  userId String @id @db.Uuid
+
+  fullName String
+
+  avatar         String?
+  avatarPublicId String?
+
+  banner         String?
+  bannerPublicId String?
+
+  bio   String?
+  about String?
+
+  skills String[]
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Account {
+  userId String @id @db.Uuid
+
+  password String
+
+  refreshToken          String?   @unique
+  refreshTokenExpiresAt DateTime?
+
+  tokenVersion Int @default(0)
+
+  lastLoginAt DateTime?
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Project {
+  id String @id @db.Uuid
+
+  title       String
+  description String?
+
+  repoLink String
+  liveLink String?
+
+  thumbnail         String?
+  thumbnailPublicId String?
+
+  isFeatured Boolean @default(false)
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Blog {
+  id String @id @db.Uuid
+
+  title String
+  slug  String @unique
+
+  description String?
+  content     String
+
+  coverImage         String?
+  coverImagePublicId String?
+
+  categories String[]
+  tags       String[]
+
+  isPublished Boolean @default(false)
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([slug])
+}
+
+enum Platform {
+  GITHUB
+  LINKEDIN
+  TWITTER
+  FACEBOOK
+  INSTAGRAM
+  OTHER
+}
